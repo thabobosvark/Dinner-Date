@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinner Party @ Thabo's Place</title>
+<meta name="description" content="A cosy evening filled with good food, good company and unforgettable memories.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Indie+Flower&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. TOKENS
+   ========================================================================== */
+:root{
+  --cream:        #f4ecd8;
+  --cream-deep:   #ecdfc0;
+  --paper:        #fbf5e9;
+  --paper-warm:   #fff9ee;
+  --ink:          #4a3826;
+  --ink-soft:     #6b5540;
+
+  --terracotta:   #c2703d;
+  --rose:         #c9776e;
+  --sage:         #7c8b5e;
+  --mustard:      #d9a441;
+  --sky:          #7fa3ac;
+
+  --tape-pink:    #e7b7b0;
+  --tape-mint:    #b7c9a8;
+  --tape-yellow:  #eecd82;
+  --tape-blue:    #a7c2ce;
+
+  --shadow-soft:  0 10px 24px rgba(60,40,20,0.16), 0 2px 6px rgba(60,40,20,0.10);
+  --shadow-deep:  0 18px 36px rgba(60,40,20,0.22), 0 4px 10px rgba(60,40,20,0.14);
+
+  --font-display: 'Caveat', cursive;
+  --font-label:   'Patrick Hand', cursive;
+  --font-note:    'Indie Flower', cursive;
+  --font-body:    'Poppins', sans-serif;
+
+  --nav-h: 72px;
+}
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(120,90,55,0.06) 0, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(124,139,94,0.07) 0, transparent 40%),
+    radial-gradient(circle at 30% 82%, rgba(194,112,61,0.05) 0, transparent 42%),
+    radial-gradient(circle at 92% 78%, rgba(120,90,55,0.06) 0, transparent 40%),
+    repeating-linear-gradient(0deg, rgba(74,56,38,0.015) 0px, rgba(74,56,38,0.015) 1px, transparent 1px, transparent 3px);
+  overflow-x:hidden;
+  line-height:1.5;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3{ margin:0; font-weight:600; }
+button{ font-family:inherit; cursor:pointer; }
+
+/* visible keyboard focus, always */
+a:focus-visible, button:focus-visible, input:focus-visible{
+  outline:3px solid var(--terracotta);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+::selection{ background:var(--tape-yellow); color:var(--ink); }
+
+.section{
+  position:relative;
+  max-width:1140px;
+  margin:0 auto;
+  padding:110px 24px 70px;
+}
+.section-inner{ position:relative; z-index:2; }
+
+.eyebrow-heading{
+  text-align:center;
+  font-family:var(--font-display);
+  font-size:clamp(2.6rem, 6vw, 4.2rem);
+  line-height:1;
+  margin-bottom:10px;
+  color:var(--ink);
+}
+.section-sub{
+  text-align:center;
+  font-family:var(--font-note);
+  font-size:1.15rem;
+  color:var(--ink-soft);
+  max-width:520px;
+  margin:0 auto 50px;
+}
+
+/* ==========================================================================
+   3. SCRAPBOOK LETTER TITLES (signature treatment)
+   ========================================================================== */
+.letters{ display:inline-block; }
+.letters .letter{
+  display:inline-block;
+  transform:rotate(calc((var(--i, 0) % 5 - 2) * 3.2deg)) translateY(calc((var(--i,0) % 3) * -2px));
+  transition:transform .25s ease;
+}
+.letters .letter:hover{ transform:rotate(0deg) translateY(-6px) scale(1.15); }
+.letters .letter:nth-child(6n+1){ color:var(--terracotta); }
+.letters .letter:nth-child(6n+2){ color:var(--sage); }
+.letters .letter:nth-child(6n+3){ color:var(--rose); }
+.letters .letter:nth-child(6n+4){ color:var(--ink); }
+.letters .letter:nth-child(6n+5){ color:var(--mustard); }
+.letters .letter:nth-child(6n){ color:var(--sky); }
+
+/* ---- real magazine cutout letters (hero title) ---- */
+.cutout-title{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.4rem 0;
+  line-height:1;
+}
+.cutout-title .title-line{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:4px 8px;
+}
+.cutout-title .cutout-letter{
+  display:inline-flex;
+  flex-shrink:0;
+}
+.cutout-title .cutout-letter img{
+  height:clamp(2.9rem, 8.6vw, 5.6rem);
+  width:auto;
+  display:block;
+  transform:rotate(var(--r,0deg));
+  filter:drop-shadow(0 3px 4px rgba(60,40,20,0.28));
+}
+.cutout-title .letter{
+  font-family:var(--font-display);
+  font-size:clamp(2.9rem, 8vw, 5.2rem);
+  display:inline-block;
+  transform:rotate(var(--r,0deg));
+}
+.cutout-title .word-gap{ width:clamp(1rem,3.2vw,2.2rem); flex-shrink:0; }
+
+/* ---- real cutout / tape images scattered scrapbook-style ---- */
+.cutout-img{
+  position:absolute;
+  pointer-events:none;
+  z-index:3;
+  animation:floaty 7s ease-in-out infinite;
+  filter:drop-shadow(0 5px 10px rgba(60,40,20,0.2));
+}
+.tape-photo{
+  position:absolute;
+  pointer-events:none;
+  z-index:4;
+  opacity:.95;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+}
+
+/* ==========================================================================
+   4. DECORATIVE UTILITIES — paper, torn edges, tape, polaroid, doodles
+   ========================================================================== */
+.torn{
+  clip-path: polygon(
+    0% 1.4%, 4% 0%, 8% 2.2%, 12% 0.3%, 16% 1.8%, 20% 0%, 24% 2.4%, 28% 0.6%,
+    32% 2%, 36% 0%, 40% 1.4%, 44% 0.2%, 48% 2.2%, 52% 0%, 56% 1.6%, 60% 0%,
+    64% 2%, 68% 0.3%, 72% 1.8%, 76% 0%, 80% 2.2%, 84% 0.5%, 88% 1.2%, 92% 0%,
+    96% 2%, 100% 0.5%,
+    100% 98.8%, 96% 100%, 92% 98.2%, 88% 100%, 84% 98.6%, 80% 100%, 76% 98%,
+    72% 100%, 68% 98.4%, 64% 100%, 60% 98%, 56% 100%, 52% 98.6%, 48% 100%,
+    44% 98%, 40% 100%, 36% 98.4%, 32% 100%, 28% 98%, 24% 100%, 20% 98.6%,
+    16% 100%, 12% 98%, 8% 100%, 4% 98.4%, 0% 100%
+  );
+}
+
+.paper-card{
+  background:var(--paper);
+  box-shadow:var(--shadow-soft);
+  padding:34px 28px 30px;
+}
+
+.stitch-note{
+  background:var(--paper-warm);
+  box-shadow:var(--shadow-soft);
+}
+
+/* washi tape */
+.tape{
+  position:absolute;
+  width:86px; height:30px;
+  opacity:.88;
+  box-shadow:0 2px 4px rgba(0,0,0,0.18);
+  pointer-events:none;
+  z-index:3;
+}
+.tape.pink{ background:repeating-linear-gradient(45deg,var(--tape-pink),var(--tape-pink) 7px,rgba(255,255,255,.35) 7px,rgba(255,255,255,.35) 14px); }
+.tape.mint{ background:repeating-linear-gradient(45deg,var(--tape-mint),var(--tape-mint) 7px,rgba(255,255,255,.35) 7px,rgba(255,255,255,.35) 14px); }
+.tape.yellow{ background:repeating-linear-gradient(-45deg,var(--tape-yellow),var(--tape-yellow) 7px,rgba(255,255,255,.35) 7px,rgba(255,255,255,.35) 14px); }
+.tape.blue{ background:repeating-linear-gradient(-45deg,var(--tape-blue),var(--tape-blue) 7px,rgba(255,255,255,.35) 7px,rgba(255,255,255,.35) 14px); }
+
+/* polaroid photo frame */
+.polaroid{
+  background:#fffdf8;
+  padding:10px 10px 42px;
+  box-shadow:var(--shadow-deep);
+  width:fit-content;
+  position:relative;
+}
+.polaroid .frame{
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:var(--cream-deep);
+}
+.polaroid img{ width:100%; height:100%; object-fit:cover; filter:sepia(.08) saturate(1.08) contrast(1.02); }
+.polaroid figcaption{
+  font-family:var(--font-display);
+  font-size:1.35rem;
+  text-align:center;
+  margin-top:10px;
+  color:var(--ink);
+}
+
+/* coffee ring stains */
+.stain{
+  position:absolute;
+  border-radius:50%;
+  border:9px solid rgba(120,80,40,0.09);
+  pointer-events:none;
+  z-index:1;
+}
+
+/* gentle floating animation for doodles */
+@keyframes floaty{
+  0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); }
+  50%{ transform:translateY(-9px) rotate(calc(var(--r,0deg) + 3deg)); }
+}
+.doodle{
+  position:absolute;
+  animation:floaty 6s ease-in-out infinite;
+  pointer-events:none;
+  z-index:3;
+}
+
+/* scroll reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(28px) rotate(var(--r,0deg));
+  transition:opacity .8s ease, transform .8s ease;
+}
+.reveal.visible{ opacity:1; transform:translateY(0) rotate(var(--r,0deg)); }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .doodle{ animation:none; }
+  .reveal{ transition:none; opacity:1; transform:none; }
+  .letters .letter{ transition:none; }
+}
+
+/* ==========================================================================
+   5. GLOBAL FLOATING BACKGROUND DOODLES (fixed, whole page)
+   ========================================================================== */
+.bg-doodles{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.bg-doodles svg{ position:absolute; opacity:.5; }
+
+/* ==========================================================================
+   6. NAVIGATION
+   ========================================================================== */
+.scrap-nav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(244,236,216,0.92);
+  backdrop-filter:blur(4px);
+  border-bottom:2px dashed rgba(74,56,38,0.25);
+  transition:box-shadow .3s ease;
+}
+.scrap-nav.scrolled{ box-shadow:0 6px 16px rgba(60,40,20,0.15); }
+.nav-inner{
+  max-width:1140px; margin:0 auto;
+  display:flex; align-items:center; gap:10px;
+  padding:12px 20px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{ display:none; }
+.nav-brand{
+  font-family:var(--font-display);
+  font-size:1.5rem;
+  color:var(--terracotta);
+  white-space:nowrap;
+  margin-right:8px;
+  flex-shrink:0;
+}
+.nav-link{
+  font-family:var(--font-label);
+  font-size:1.05rem;
+  white-space:nowrap;
+  padding:8px 16px 10px;
+  background:var(--paper);
+  box-shadow:0 3px 6px rgba(60,40,20,0.15);
+  flex-shrink:0;
+  clip-path: polygon(2% 10%, 30% 0%, 60% 8%, 98% 0%, 100% 85%, 70% 100%, 40% 92%, 0% 100%);
+  transition:transform .2s ease, background .2s ease;
+}
+.nav-link:hover{ transform:translateY(-3px) rotate(-2deg); background:var(--tape-yellow); }
+.nav-link:nth-child(odd){ transform:rotate(-1.5deg); }
+.nav-link:nth-child(even){ transform:rotate(1.5deg); }
+.nav-link:nth-child(odd):hover{ transform:translateY(-3px) rotate(-3.5deg); }
+.nav-link:nth-child(even):hover{ transform:translateY(-3px) rotate(0.5deg); }
+
+/* ==========================================================================
+   7. HERO
+   ========================================================================== */
+.hero{
+  position:relative;
+  padding:70px 24px 90px;
+  max-width:1200px;
+  margin:0 auto;
+  text-align:center;
+}
+.hero-title{
+  font-size:clamp(3rem, 9vw, 6.2rem);
+}
+.hero-subtitle{
+  font-family:var(--font-note);
+  font-size:1.3rem;
+  color:var(--ink-soft);
+  max-width:560px;
+  margin:14px auto 50px;
+}
+.hero-collage{
+  position:relative;
+  display:flex; flex-wrap:wrap;
+  justify-content:center; align-items:flex-start;
+  gap:34px 26px;
+  padding:20px 0 40px;
+}
+.hero-collage .polaroid{ width:230px; }
+.hero-collage .polaroid:nth-child(1){ transform:rotate(-7deg); margin-top:18px; }
+.hero-collage .polaroid:nth-child(2){ transform:rotate(4deg); }
+.hero-collage .polaroid:nth-child(3){ transform:rotate(-3deg); margin-top:34px; }
+.hero-collage .polaroid:nth-child(4){ transform:rotate(6deg); margin-top:6px; }
+
+.scroll-cue{
+  font-family:var(--font-note);
+  color:var(--ink-soft);
+  font-size:1rem;
+  margin-top:10px;
+}
+
+/* ==========================================================================
+   8. LOCATION
+   ========================================================================== */
+.map-frame{
+  position:relative;
+  background:var(--paper);
+  padding:18px;
+  box-shadow:var(--shadow-deep);
+  transform:rotate(-1deg);
+  max-width:700px;
+  margin:0 auto 20px;
+}
+.map-frame iframe{
+  width:100%; height:360px; border:0; display:block; filter:sepia(.12) saturate(1.05);
+}
+.map-address{
+  text-align:center;
+  font-family:var(--font-label);
+  font-size:1.2rem;
+  margin-top:14px;
+  color:var(--ink);
+}
+.map-stamp{
+  position:absolute; top:-18px; right:-14px;
+  width:86px; height:86px;
+  border:3px dashed var(--terracotta);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  transform:rotate(12deg);
+  font-family:var(--font-label);
+  font-size:.72rem;
+  text-align:center;
+  color:var(--terracotta);
+  line-height:1.1;
+  background:rgba(251,245,233,0.85);
+}
+.location-photos{
+  display:flex; justify-content:center; gap:40px;
+  flex-wrap:wrap;
+  margin-top:50px;
+}
+.location-photos .polaroid{ width:250px; }
+.location-photos .polaroid:nth-child(1){ transform:rotate(-5deg); }
+.location-photos .polaroid:nth-child(2){ transform:rotate(4deg); }
+
+/* ==========================================================================
+   9. CHECKLIST — notebook paper
+   ========================================================================== */
+.checklist-wrap{ display:flex; justify-content:center; }
+.notebook{
+  position:relative;
+  width:100%; max-width:480px;
+  background:
+    linear-gradient(var(--paper-warm),var(--paper-warm)),
+    repeating-linear-gradient(transparent 0 34px, rgba(124,139,94,0.28) 34px 35px);
+  background-clip:padding-box;
+  box-shadow:var(--shadow-soft);
+  padding:36px 30px 36px 56px;
+  transform:rotate(-1deg);
+}
+.notebook::before{
+  content:"";
+  position:absolute; left:34px; top:0; bottom:0;
+  width:2px;
+  background:var(--rose);
+  opacity:.5;
+}
+.notebook h3{
+  font-family:var(--font-display);
+  font-size:2.1rem;
+  margin-bottom:14px;
+  color:var(--ink);
+}
+.check-item{
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--font-note);
+  font-size:1.2rem;
+  line-height:34px;
+  cursor:pointer;
+}
+.check-item input{
+  appearance:none; -webkit-appearance:none;
+  width:22px; height:22px;
+  border:2px solid var(--sage);
+  border-radius:4px;
+  position:relative;
+  flex-shrink:0;
+  cursor:pointer;
+}
+.check-item input:checked{ background:var(--sage); }
+.check-item input:checked::after{
+  content:"✓";
+  position:absolute; inset:0;
+  color:#fff; font-size:15px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.check-item span{ transition:opacity .2s ease, text-decoration-color .2s ease; }
+.check-item input:checked ~ span{ opacity:.55; text-decoration:line-through; }
+
+/* ==========================================================================
+   10. RECIPE CARDS (menu / dessert / alternatives)
+   ========================================================================== */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:38px 30px;
+}
+.recipe-card{
+  background:var(--paper);
+  box-shadow:var(--shadow-soft);
+  padding-bottom:22px;
+  position:relative;
+}
+.recipe-card .photo{
+  aspect-ratio:4/3;
+  overflow:hidden;
+  margin:14px 14px 0;
+  box-shadow:inset 0 0 0 6px #fffdf8, var(--shadow-soft);
+}
+.recipe-card .photo img{ width:100%; height:100%; object-fit:cover; filter:sepia(.08) saturate(1.1); transition:transform .5s ease; }
+.recipe-card:hover .photo img{ transform:scale(1.06); }
+.recipe-card .body{ padding:16px 20px 0; }
+.recipe-card h4{
+  font-family:var(--font-display);
+  font-size:1.85rem;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.recipe-card p.desc{
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:.88rem;
+  color:var(--ink-soft);
+  margin:6px 0 0;
+}
+.recipe-toggle{
+  border:2px solid var(--terracotta);
+  background:var(--paper-warm);
+  color:var(--terracotta);
+  width:34px; height:34px;
+  border-radius:50%;
+  font-size:1.3rem;
+  line-height:1;
+  flex-shrink:0;
+  transition:transform .3s ease, background .2s ease, color .2s ease;
+}
+.recipe-card.open .recipe-toggle{ transform:rotate(45deg); background:var(--terracotta); color:#fff; }
+.ingredients{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.ingredients ul{ padding:14px 20px 4px; }
+.ingredients li{
+  font-family:var(--font-note);
+  font-size:1.05rem;
+  padding:3px 0 3px 26px;
+  position:relative;
+}
+.ingredients li::before{
+  content:"🌿";
+  position:absolute; left:0; top:2px;
+  font-size:.85rem;
+}
+
+/* ==========================================================================
+   11. SNACKS SHELF
+   ========================================================================== */
+.shelf-wrap{ padding-top:10px; }
+.shelf{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-end;
+  gap:36px;
+  padding:0 20px 26px;
+}
+.shelf::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height:22px;
+  background:linear-gradient(180deg, #a9764a, #7c5330);
+  box-shadow:var(--shadow-deep);
+  border-radius:2px;
+}
+.shelf-item{
+  position:relative;
+  width:150px;
+  background:var(--paper);
+  box-shadow:var(--shadow-soft);
+  padding:10px 10px 16px;
+  z-index:2;
+  text-align:center;
+}
+.shelf-item:nth-child(odd){ transform:rotate(-3deg); }
+.shelf-item:nth-child(even){ transform:rotate(2.5deg); }
+.shelf-item .photo{ aspect-ratio:1/1; overflow:hidden; background:var(--cream-deep); }
+.shelf-item .photo img{ width:100%; height:100%; object-fit:cover; filter:sepia(.08) saturate(1.1); }
+.shelf-item span{
+  display:block;
+  font-family:var(--font-label);
+  font-size:1.05rem;
+  margin-top:8px;
+}
+
+/* ==========================================================================
+   12. CONTACT
+   ========================================================================== */
+.contact-grid{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:44px;
+}
+.profile-card{
+  width:280px;
+  background:var(--paper);
+  box-shadow:var(--shadow-deep);
+  padding:24px 22px 30px;
+  text-align:center;
+  position:relative;
+}
+.profile-card:nth-child(1){ transform:rotate(-2deg); }
+.profile-card:nth-child(2){ transform:rotate(2deg); }
+.profile-card .photo{
+  width:150px; height:150px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  overflow:hidden;
+  box-shadow:var(--shadow-soft);
+  border:4px solid var(--paper-warm);
+}
+.profile-card .photo img{ width:100%; height:100%; object-fit:cover; filter:sepia(.08) saturate(1.1); }
+.profile-card .role{
+  font-family:var(--font-note);
+  color:var(--ink-soft);
+  font-size:1rem;
+}
+.profile-card h4{
+  font-family:var(--font-display);
+  font-size:2rem;
+  margin:2px 0 4px;
+}
+.wa-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:16px;
+  background:#3fae5c;
+  color:#fff;
+  font-family:var(--font-label);
+  font-size:1.1rem;
+  padding:11px 22px;
+  border-radius:30px;
+  box-shadow:0 6px 14px rgba(63,174,92,0.35);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.wa-btn:hover{ transform:translateY(-3px); box-shadow:0 10px 20px rgba(63,174,92,0.45); }
+.wa-btn svg{ width:20px; height:20px; flex-shrink:0; }
+
+/* ==========================================================================
+   13. FOOTER
+   ========================================================================== */
+footer{
+  position:relative;
+  text-align:center;
+  padding:60px 24px 50px;
+  margin-top:40px;
+}
+footer .note{
+  font-family:var(--font-display);
+  font-size:1.9rem;
+  color:var(--ink);
+  max-width:480px;
+  margin:0 auto;
+}
+
+/* ==========================================================================
+   14. RESPONSIVE
+   ========================================================================== */
+@media (max-width:900px){
+  .section{ padding:90px 20px 55px; }
+  .hero-collage .polaroid{ width:190px; }
+}
+@media (max-width:600px){
+  .section{ padding:70px 16px 45px; }
+  .hero{ padding:50px 16px 60px; }
+  .hero-collage{ gap:24px 16px; }
+  .hero-collage .polaroid{ width:44%; }
+  .location-photos .polaroid{ width:80%; }
+  .notebook{ padding:30px 20px 30px 46px; }
+  .card-grid{ grid-template-columns:1fr 1fr; gap:22px 14px; }
+  .recipe-card h4{ font-size:1.5rem; }
+  .map-frame iframe{ height:260px; }
+}
+@media (max-width:420px){
+  .card-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= GLOBAL BACKGROUND DOODLES ======================= -->
+<div class="bg-doodles" aria-hidden="true">
+  <svg class="doodle" style="top:14%; left:4%; width:46px; --r:-8deg;" viewBox="0 0 40 36" fill="none"><path d="M20 32C6 22 2 13 6 7c3-4 9-4 12 1 3-5 9-5 12-1 4 6 0 15-14 25z" fill="#c9776e" opacity="0.55"/></svg>
+  <svg class="doodle" style="top:60%; left:2%; width:34px; --r:6deg; animation-delay:1s;" viewBox="0 0 40 40" fill="none"><path d="M20 2l4 12 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z" fill="#d9a441" opacity="0.5"/></svg>
+  <svg class="doodle" style="top:30%; right:3%; width:40px; --r:10deg; animation-delay:2s;" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="5" fill="#d9a441" opacity="0.6"/><g fill="#c2703d" opacity="0.55"><ellipse cx="20" cy="8" rx="5" ry="8"/><ellipse cx="20" cy="32" rx="5" ry="8"/><ellipse cx="8" cy="20" rx="8" ry="5"/><ellipse cx="32" cy="20" rx="8" ry="5"/></g></svg>
+  <svg class="doodle" style="top:80%; right:5%; width:44px; --r:-5deg; animation-delay:1.5s;" viewBox="0 0 40 36" fill="none"><path d="M20 32C6 22 2 13 6 7c3-4 9-4 12 1 3-5 9-5 12-1 4 6 0 15-14 25z" fill="#7c8b5e" opacity="0.5"/></svg>
+  <img class="doodle" style="top:45%; left:1%; width:60px; --r:-4deg; animation-delay:2.4s; opacity:.35;" src="images/background%20images/stars_cutout.png" alt="">
+  <img class="doodle" style="top:22%; right:1%; width:64px; --r:6deg; animation-delay:1.8s; opacity:.35;" src="images/background%20images/dandelion%20cutout.png" alt="">
+</div>
+
+<!-- ================================ NAV ================================ -->
+<nav class="scrap-nav" id="siteNav">
+  <div class="nav-inner">
+    <span class="nav-brand">✂ T&amp;T</span>
+    <a class="nav-link" href="#home">Home</a>
+    <a class="nav-link" href="#location">Location</a>
+    <a class="nav-link" href="#menu">Menu</a>
+    <a class="nav-link" href="#desserts">Desserts</a>
+    <a class="nav-link" href="#alternatives">Alternatives</a>
+    <a class="nav-link" href="#snacks">Snacks</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ================================ HERO ================================ -->
+<header class="hero" id="home">
+  <span class="doodle" aria-hidden="true" style="top:6%; left:8%; width:30px; --r:-10deg;">
+    <svg viewBox="0 0 40 36" fill="none"><path d="M20 32C6 22 2 13 6 7c3-4 9-4 12 1 3-5 9-5 12-1 4 6 0 15-14 25z" fill="#c9776e"/></svg>
+  </span>
+  <span class="doodle" aria-hidden="true" style="top:2%; right:10%; width:36px; --r:14deg; animation-delay:.8s;">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M20 2l4 12 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z" fill="#d9a441"/></svg>
+  </span>
+  <img class="cutout-img" src="images/background%20images/cutout%20camera.png" alt="" style="top:0%; left:0%; width:80px; --r:-9deg;">
+  <img class="cutout-img" src="images/background%20images/cutout%20globe.png" alt="" style="bottom:4%; right:1%; width:78px; --r:8deg; animation-delay:1.4s;">
+  <img class="tape-photo" src="images/background%20images/beige%20tape%20cutout.png" alt="" style="top:-2%; left:44%; width:100px; transform:rotate(-4deg);">
+
+  <h1 class="hero-title cutout-title" aria-label="Dinner Party @ Thabo's Place">
+    <div class="title-line">
+      <span class="cutout-letter" style="--r:-7deg;"><img src="images/background%20images/cutout%20D.png" alt=""></span>
+      <span class="cutout-letter" style="--r:5deg;"><img src="images/background%20images/cutout%20i.png" alt=""></span>
+      <span class="cutout-letter" style="--r:-4deg;"><img src="images/background%20images/cutout%20n.png" alt=""></span>
+      <span class="cutout-letter" style="--r:6deg;"><img src="images/background%20images/cutout%20n.png" alt=""></span>
+      <span class="cutout-letter" style="--r:-6deg;"><img src="images/background%20images/cutout%20e.png" alt=""></span>
+      <span class="cutout-letter" style="--r:4deg;"><img src="images/background%20images/cutout%20r.png" alt=""></span>
+    </div>
+    <div class="title-line" style="margin-left:clamp(1.5rem,10vw,4.5rem);">
+      <span class="cutout-letter" style="--r:-5deg;"><img src="images/background%20images/cutout%20P.png" alt=""></span>
+      <span class="cutout-letter" style="--r:7deg;"><img src="images/background%20images/cutout%20a.png" alt=""></span>
+      <span class="cutout-letter" style="--r:-3deg;"><img src="images/background%20images/cutout%20r.png" alt=""></span>
+      <span class="cutout-letter" style="--r:6deg;"><img src="images/background%20images/cutout%20t.png" alt=""></span>
+      <span class="letter" style="--r:-4deg; color:var(--rose);">y</span>
+      <span class="word-gap"></span>
+      <span class="letter" style="--r:-8deg; color:var(--terracotta);">@</span>
+    </div>
+    <div class="title-line" style="margin-left:clamp(.8rem,5vw,2.5rem);">
+      <span class="letter" style="--r:6deg; color:var(--sage);">T</span>
+      <span class="cutout-letter" style="--r:-5deg;"><img src="images/background%20images/cutout%20h.png" alt=""></span>
+      <span class="cutout-letter" style="--r:4deg;"><img src="images/background%20images/cutout%20a.png" alt=""></span>
+      <span class="cutout-letter" style="--r:-7deg;"><img src="images/background%20images/cutout%20b.png" alt=""></span>
+      <span class="cutout-letter" style="--r:5deg;"><img src="images/background%20images/cutout%20o.png" alt=""></span>
+      <span class="letter" style="--r:-3deg; color:var(--rose);">'</span>
+      <span class="cutout-letter" style="--r:6deg;"><img src="images/background%20images/cutout%20s.png" alt=""></span>
+      <span class="word-gap"></span>
+      <span class="cutout-letter" style="--r:-6deg;"><img src="images/background%20images/cutout%20P.png" alt=""></span>
+      <span class="letter" style="--r:5deg; color:var(--ink);">l</span>
+      <span class="cutout-letter" style="--r:-4deg;"><img src="images/background%20images/cutout%20a.png" alt=""></span>
+      <span class="cutout-letter" style="--r:7deg;"><img src="images/background%20images/cutout%20c.png" alt=""></span>
+      <span class="cutout-letter" style="--r:-5deg;"><img src="images/background%20images/cutout%20e.png" alt=""></span>
+    </div>
+  </h1>
+  <p class="hero-subtitle">A cosy evening filled with good food, good company and unforgettable memories.</p>
+
+  <div class="hero-collage reveal" style="--r:0deg;">
+    <span class="tape pink" style="top:-14px; left:6%; transform:rotate(-18deg);"></span>
+    <figure class="polaroid">
+      <div class="frame"><img src="images/chef%20thabo.jpeg" alt="Chef Thabo getting the kitchen ready"></div>
+      <figcaption>the chef at work</figcaption>
+    </figure>
+
+    <span class="tape mint" style="top:-12px; left:30%; transform:rotate(10deg);"></span>
+    <figure class="polaroid">
+      <div class="frame"><img src="images/head%20chef%20and%20sous%20chef%20.jpeg" alt="Head chef and sous chef together in the kitchen"></div>
+      <figcaption>the dream team</figcaption>
+    </figure>
+
+    <span class="tape yellow" style="top:-14px; left:58%; transform:rotate(-8deg);"></span>
+    <figure class="polaroid">
+      <div class="frame"><img src="images/kitchen.jpeg" alt="The kitchen where dinner will be hosted"></div>
+      <figcaption>where the magic happens</figcaption>
+    </figure>
+
+    <span class="tape blue" style="top:-12px; right:4%; transform:rotate(14deg);"></span>
+    <figure class="polaroid">
+      <div class="frame"><img src="images/street%20photo.jpeg" alt="The street leading to the house"></div>
+      <figcaption>almost there!</figcaption>
+    </figure>
+  </div>
+
+  <p class="scroll-cue">↓ scroll for all the details ↓</p>
+</header>
+
+<!-- ============================== LOCATION ============================== -->
+<section class="section" id="location">
+  <div class="stain" style="width:180px; height:180px; top:-30px; left:-60px;"></div>
+  <img class="cutout-img" src="images/background%20images/heart%20with%20map%20cut%20out.png" alt="" style="top:2%; right:2%; width:96px; --r:8deg;">
+  <img class="cutout-img" src="images/background%20images/van%20cutout.png" alt="" style="bottom:0%; left:0%; width:100px; --r:-7deg; animation-delay:1.1s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Where You'll Find Me</h2>
+    <p class="section-sub">Punch it into your maps app and follow the arrows — I'll leave the porch light on.</p>
+
+    <div class="map-frame reveal" style="--r:-1deg;">
+      <div class="map-stamp">39 Dean St<br>Belhar</div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2745.4643257625407!2d18.623661175048785!3d-33.93924642271001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc5005a1c7e0b1%3A0xae99c69479707204!2s39%20Dean%20St%2C%20Belhar%2C%20Cape%20Town%2C%207493!5e1!3m2!1sen!2sza!4v1784639857613!5m2!1sen!2sza"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        title="Map to 39 Dean St, Belhar, Cape Town"></iframe>
+      <p class="map-address">39 Dean St, Belhar, Cape Town, 7493</p>
+    </div>
+
+    <div class="location-photos">
+      <figure class="polaroid reveal" style="--r:-5deg;">
+        <span class="tape pink" style="top:-14px; left:36%; transform:rotate(-6deg);"></span>
+        <div class="frame"><img src="images/street%20photo.jpeg" alt="View of my street"></div>
+        <figcaption>My Street</figcaption>
+      </figure>
+      <figure class="polaroid reveal" style="--r:4deg;">
+        <span class="tape mint" style="top:-14px; left:36%; transform:rotate(6deg);"></span>
+        <div class="frame"><img src="images/house%20photo.jpeg" alt="View of my house"></div>
+        <figcaption>My House</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHAT TO BRING ============================ -->
+<section class="section" id="checklist">
+  <img class="cutout-img" src="images/background%20images/dandelion%20cutout.png" alt="" style="top:4%; left:4%; width:88px; --r:-6deg;">
+  <img class="cutout-img" src="images/background%20images/stars_cutout.png" alt="" style="bottom:2%; right:6%; width:80px; --r:9deg; animation-delay:1.6s;">
+  <div class="checklist-wrap">
+    <div class="notebook reveal" style="--r:-1deg;">
+      <span class="tape yellow" style="top:-16px; left:20px; transform:rotate(-6deg);"></span>
+      <h3>What To Bring</h3>
+      <label class="check-item"><input type="checkbox"><span>Yourself</span></label>
+      <label class="check-item"><input type="checkbox"><span>Good vibes</span></label>
+      <label class="check-item"><input type="checkbox"><span>Appetite</span></label>
+      <label class="check-item"><input type="checkbox"><span>Comfortable clothes</span></label>
+      <label class="check-item"><input type="checkbox"><span>Bowl &amp; spoon</span></label>
+      <label class="check-item"><input type="checkbox"><span>Teaspoon</span></label>
+      <label class="check-item"><input type="checkbox"><span>Camera (optional)</span></label>
+      <label class="check-item"><input type="checkbox"><span>Smile</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ MENU ================================ -->
+<section class="section" id="menu">
+  <div class="stain" style="width:150px; height:150px; top:20px; right:-40px;"></div>
+  <img class="cutout-img" src="images/background%20images/wax%20cutout.png" alt="" style="top:0%; left:2%; width:84px; --r:-8deg;">
+  <img class="cutout-img" src="images/background%20images/cutout%20pink%20roses.png" alt="" style="bottom:6%; right:3%; width:110px; --r:6deg; animation-delay:1.3s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Tonight's Menu</h2>
+    <p class="section-sub">Everything made from scratch, with love (and a little chaos in the kitchen).</p>
+
+    <h3 style="font-family:var(--font-label); font-size:1.4rem; margin-bottom:18px; color:var(--terracotta);">🍖 Main Dish</h3>
+    <div class="card-grid" style="margin-bottom:56px;">
+
+      <article class="recipe-card reveal" style="--r:-1.5deg;">
+        <div class="photo"><img src="images/beef%20stew.jpg" alt="Beef stew"></div>
+        <div class="body">
+          <h4>Beef Stew <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Beef Stew">+</button></h4>
+          <p class="desc">Slow-cooked and rich — the kind of stew that needs bread for the gravy.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Beef stew meat / beef potjie meat</li>
+            <li>Carrots</li>
+            <li>Potatoes</li>
+            <li>Onions</li>
+            <li>Tomato paste</li>
+            <li>Garlic</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:1.5deg;">
+        <div class="photo"><img src="images/creamy%20samp.png" alt="Creamy samp"></div>
+        <div class="body">
+          <h4>Creamy Samp <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Creamy Samp">+</button></h4>
+          <p class="desc">Soft, buttery and comforting — a proper crowd-pleaser.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Ace Quick Samp</li>
+            <li>Full cream</li>
+            <li>Aromat</li>
+            <li>Parsley</li>
+            <li>Mushrooms</li>
+            <li>Butter</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="font-family:var(--font-label); font-size:1.4rem; margin-bottom:18px; color:var(--sage);">🥗 Salads</h3>
+    <div class="card-grid">
+
+      <article class="recipe-card reveal" style="--r:-1deg;">
+        <div class="photo"><img src="images/creamy%20spinach.png" alt="Creamy spinach"></div>
+        <div class="body">
+          <h4>Creamy Spinach <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Creamy Spinach">+</button></h4>
+          <p class="desc">Garlicky, creamy, and disappears fast.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Spinach</li><li>Butter</li><li>Mushrooms</li>
+            <li>Garlic</li><li>Onion</li><li>Full cream</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:1deg;">
+        <div class="photo"><img src="images/mashed%20butternut.jpg" alt="Butternut"></div>
+        <div class="body">
+          <h4>Butternut <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Butternut">+</button></h4>
+          <p class="desc">Sweet and buttery — a little taste of home.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Butternut squash</li><li>Butter</li><li>Sugar</li><li>Milk</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:-1.8deg;">
+        <div class="photo"><img src="images/beetroot.png" alt="Beetroot"></div>
+        <div class="body">
+          <h4>Beetroot <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Beetroot">+</button></h4>
+          <p class="desc">Sweet, tangy and impossible not to smile at (that colour!).</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Beetroot</li><li>Vinegar</li><li>Sugar</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:1.8deg;">
+        <div class="photo"><img src="images/coleslaw.jpg" alt="Coleslaw"></div>
+        <div class="body">
+          <h4>Coleslaw <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Coleslaw">+</button></h4>
+          <p class="desc">Crisp, cool and creamy — the perfect side.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Cabbage</li><li>Carrots</li><li>Parsley</li><li>Mayonnaise</li>
+            <li>Vinegar</li><li>Salt</li><li>Pepper</li><li>Onion</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:-1deg;">
+        <div class="photo"><img src="images/mashed%20potatoes.png" alt="Mashed potatoes"></div>
+        <div class="body">
+          <h4>Mashed Potatoes <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Mashed Potatoes">+</button></h4>
+          <p class="desc">Fluffy, buttery, endlessly scoopable.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Potatoes</li><li>Salt</li><li>Aromat</li><li>Butter</li><li>Milk</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DESSERTS ============================== -->
+<section class="section" id="desserts">
+  <img class="cutout-img" src="images/background%20images/peach%20cutout.png" alt="" style="top:2%; right:4%; width:96px; --r:7deg;">
+  <img class="cutout-img" src="images/background%20images/icecream_cutoff.png" alt="" style="bottom:0%; left:3%; width:90px; --r:-6deg; animation-delay:1.2s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Dessert</h2>
+    <p class="section-sub">Save room — this one's non-negotiable.</p>
+
+    <div class="card-grid" style="max-width:340px; margin:0 auto;">
+      <article class="recipe-card reveal" style="--r:-1.5deg;">
+        <div class="photo"><img src="images/peppermint%20tart.png" alt="Peppermint crisp tart"></div>
+        <div class="body">
+          <h4>Peppermint Crisp Tart <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Peppermint Crisp Tart">+</button></h4>
+          <p class="desc">A South African classic — minty, creamy, caramel-y perfection.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Tennis biscuits</li>
+            <li>Full cream</li>
+            <li>Caramel</li>
+            <li>Chocolates</li>
+            <li>Ultra Mel</li>
+            <li>Canned peaches</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ALTERNATIVES ============================ -->
+<section class="section" id="alternatives">
+  <div class="stain" style="width:160px; height:160px; bottom:0; left:-50px;"></div>
+  <img class="cutout-img" src="images/background%20images/butterfly%20cutout.png" alt="" style="top:1%; right:3%; width:92px; --r:-7deg;">
+  <img class="cutout-img" src="images/background%20images/ladybug%20cutout.png" alt="" style="bottom:4%; right:14%; width:60px; --r:9deg; animation-delay:1.7s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Lactose-Free Alternatives</h2>
+    <p class="section-sub">For those who are lactose intolerant — same love, different ingredients.</p>
+
+    <div class="card-grid">
+      <article class="recipe-card reveal" style="--r:-1deg;">
+        <div class="photo"><img src="images/beef%20stew.jpg" alt="Lactose-free beef stew"></div>
+        <div class="body">
+          <h4>Beef Stew <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for lactose-free Beef Stew">+</button></h4>
+          <p class="desc">The same hearty favourite, made dairy-free.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Beef stew meat</li><li>Carrots</li><li>Potatoes</li>
+            <li>Onions</li><li>Tomato paste</li><li>Garlic</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:1.4deg;">
+        <div class="photo"><img src="images/beetroot.png" alt="Lactose-free beetroot"></div>
+        <div class="body">
+          <h4>Beetroot <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for lactose-free Beetroot">+</button></h4>
+          <p class="desc">Naturally dairy-free and just as vibrant.</p>
+        </div>
+        <div class="ingredients">
+          <ul><li>Beetroot</li><li>Vinegar</li><li>Sugar</li></ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:-1.8deg;">
+        <div class="photo"><img src="images/rice.jpg" alt="Rice"></div>
+        <div class="body">
+          <h4>Rice <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for Rice">+</button></h4>
+          <p class="desc">Simple, safe, and soaks up all that stew gravy.</p>
+        </div>
+        <div class="ingredients">
+          <ul><li>Rice</li></ul>
+        </div>
+      </article>
+
+      <article class="recipe-card reveal" style="--r:1.6deg;">
+        <div class="photo"><img src="images/coleslaw.jpg" alt="Lactose-free coleslaw"></div>
+        <div class="body">
+          <h4>Coleslaw <button class="recipe-toggle" aria-expanded="false" aria-label="Show ingredients for lactose-free Coleslaw">+</button></h4>
+          <p class="desc">Crisp and creamy, no dairy needed.</p>
+        </div>
+        <div class="ingredients">
+          <ul>
+            <li>Cabbage</li><li>Carrots</li><li>Parsley</li><li>Mayonnaise</li>
+            <li>Vinegar</li><li>Salt</li><li>Pepper</li><li>Onion</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ SNACKS ================================ -->
+<section class="section" id="snacks">
+  <img class="cutout-img" src="images/background%20images/vhs%20record%20cutout.png" alt="" style="top:2%; left:3%; width:92px; --r:-8deg;">
+  <img class="cutout-img" src="images/background%20images/black%20cutout%206%20hearts.png" alt="" style="bottom:2%; right:3%; width:100px; --r:6deg; animation-delay:1.4s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Snacks &amp; Drinks</h2>
+    <p class="section-sub">Help yourself — the shelf is open all night.</p>
+
+    <div class="shelf-wrap reveal" style="--r:0deg;">
+      <div class="shelf">
+        <div class="shelf-item">
+          <div class="photo"><img src="images/doritos.jpg" alt="Doritos"></div>
+          <span>Doritos</span>
+        </div>
+        <div class="shelf-item">
+          <div class="photo"><img src="images/simba%20chips.jpg" alt="Simba Chips"></div>
+          <span>Simba Chips</span>
+        </div>
+        <div class="shelf-item">
+          <div class="photo"><img src="images/lays.jpg" alt="Lays"></div>
+          <span>Lays</span>
+        </div>
+        <div class="shelf-item">
+          <div class="photo"><img src="images/manyard%20sweets.jpg" alt="Sweets"></div>
+          <span>Sweets</span>
+        </div>
+        <div class="shelf-item">
+          <div class="photo"><img src="images/drinks.jpg" alt="Drinks"></div>
+          <span>Drinks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ CONTACT ================================ -->
+<section class="section" id="contact">
+  <div class="stain" style="width:170px; height:170px; top:10px; right:-50px;"></div>
+  <img class="cutout-img" src="images/background%20images/cutout%20red%20heart.png" alt="" style="top:0%; left:4%; width:80px; --r:-6deg;">
+  <img class="cutout-img" src="images/background%20images/dandelion%20cutout.png" alt="" style="bottom:2%; right:4%; width:88px; --r:8deg; animation-delay:1.5s;">
+  <div class="section-inner">
+    <h2 class="eyebrow-heading letters">Questions?</h2>
+    <p class="section-sub">If you have any questions, please contact our Head Chef and Host or our Sous Chef.</p>
+
+    <div class="contact-grid">
+      <div class="profile-card reveal" style="--r:-2deg;">
+        <span class="tape pink" style="top:-14px; left:38%; transform:rotate(-8deg);"></span>
+        <div class="photo"><img src="images/chef%20thabo.jpeg" alt="Thabo Bosvark"></div>
+        <p class="role">Head Chef &amp; Host</p>
+        <h4>Thabo Bosvark</h4>
+        <a class="wa-btn" href="https://wa.me/27682831900?text=Hi%20Thabo%2C%20I%20have%20a%20quick%20question%20about%20the%20dinner%20date!" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02c-1.5 0-2.98-.4-4.27-1.16l-.31-.18-3.15.82.84-3.07-.2-.32a8.06 8.06 0 0 1-1.24-4.29c0-4.47 3.64-8.11 8.13-8.11 2.17 0 4.21.85 5.75 2.38a8.06 8.06 0 0 1 2.38 5.74c0 4.47-3.64 8.19-8.13 8.19Zm4.46-6.09c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14 0-.31 0-.47 0-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+          WhatsApp Me
+        </a>
+      </div>
+
+      <div class="profile-card reveal" style="--r:2deg;">
+        <span class="tape mint" style="top:-14px; left:38%; transform:rotate(8deg);"></span>
+        <div class="photo"><img src="images/sous%20chef%20tsedi.jpeg" alt="Tsedi Nkwane"></div>
+        <p class="role">Sous Chef</p>
+        <h4>Tsedi Nkwane</h4>
+        <a class="wa-btn" href="https://wa.me/27827833906?text=Hi%20Tsedi%2C%20I%20have%20a%20quick%20question%20about%20the%20dinner%20date!" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02c-1.5 0-2.98-.4-4.27-1.16l-.31-.18-3.15.82.84-3.07-.2-.32a8.06 8.06 0 0 1-1.24-4.29c0-4.47 3.64-8.11 8.13-8.11 2.17 0 4.21.85 5.75 2.38a8.06 8.06 0 0 1 2.38 5.74c0 4.47-3.64 8.19-8.13 8.19Zm4.46-6.09c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14 0-.31 0-.47 0-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+          WhatsApp Me
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ FOOTER ================================ -->
+<footer>
+  <img class="cutout-img" src="images/background%20images/butterfly%20cutout.png" alt="" style="top:-10px; left:6%; width:64px; --r:-8deg;">
+  <img class="cutout-img" src="images/background%20images/cutout%20red%20heart.png" alt="" style="top:-6px; right:8%; width:56px; --r:9deg; animation-delay:1.3s;">
+  <span class="doodle" aria-hidden="true" style="top:6px; left:14%; width:28px; --r:-10deg;">
+    <svg viewBox="0 0 40 36" fill="none"><path d="M20 32C6 22 2 13 6 7c3-4 9-4 12 1 3-5 9-5 12-1 4 6 0 15-14 25z" fill="#c9776e"/></svg>
+  </span>
+  <span class="doodle" aria-hidden="true" style="top:10px; right:16%; width:30px; --r:8deg; animation-delay:1.2s;">
+    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="5" fill="#d9a441"/><g fill="#7c8b5e"><ellipse cx="20" cy="8" rx="5" ry="8"/><ellipse cx="20" cy="32" rx="5" ry="8"/><ellipse cx="8" cy="20" rx="8" ry="5"/><ellipse cx="32" cy="20" rx="8" ry="5"/></g></svg>
+  </span>
+  <p class="note">Looking forward to sharing an amazing evening with you. 🤎</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 1. Cut-out magazine letter titles ---------- */
+  function scrapbookify(selector){
+    document.querySelectorAll(selector).forEach(function(el){
+      var text = el.textContent;
+      el.setAttribute("aria-label", text);
+      el.textContent = "";
+      Array.prototype.forEach.call(text, function(ch, i){
+        var span = document.createElement("span");
+        span.className = "letter";
+        span.style.setProperty("--i", i);
+        span.textContent = ch === " " ? "\u00A0" : ch;
+        span.setAttribute("aria-hidden", "true");
+        el.appendChild(span);
+      });
+    });
+  }
+  scrapbookify(".letters");
+
+  /* ---------- 2. Smooth-scroll nav with sticky-header offset ---------- */
+  var nav = document.getElementById("siteNav");
+  document.querySelectorAll('.nav-link[href^="#"]').forEach(function(link){
+    link.addEventListener("click", function(e){
+      var targetEl = document.querySelector(link.getAttribute("href"));
+      if(!targetEl) return;
+      e.preventDefault();
+      var navHeight = nav ? nav.offsetHeight : 0;
+      var top = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    });
+  });
+
+  /* ---------- 3. Sticky nav shadow on scroll ---------- */
+  window.addEventListener("scroll", function(){
+    if(!nav) return;
+    nav.classList.toggle("scrolled", window.scrollY > 12);
+  }, { passive: true });
+
+  /* ---------- 4. Scroll reveal (paper fade-ins) ---------- */
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  /* ---------- 5. Recipe card accordion ---------- */
+  document.querySelectorAll(".recipe-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".recipe-card");
+      var panel = card.querySelector(".ingredients");
+      var isOpen = card.classList.toggle("open");
+      panel.style.maxHeight = isOpen ? panel.scrollHeight + "px" : null;
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
+  /* ---------- 6. Subtle hero parallax (paper "alive" movement) ---------- */
+  var heroCollage = document.querySelector(".hero-collage");
+  var heroSection = document.querySelector(".hero");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(heroCollage && heroSection && !reduceMotion && window.innerWidth > 720){
+    var polaroids = heroCollage.querySelectorAll(".polaroid");
+    var ticking = false;
+    heroSection.addEventListener("mousemove", function(e){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var w = window.innerWidth, h = window.innerHeight;
+        var x = (e.clientX / w - 0.5) * 12;
+        var y = (e.clientY / h - 0.5) * 12;
+        polaroids.forEach(function(p, i){
+          var depth = ((i % 3) + 1) * 0.5;
+          var baseRotate = getComputedStyle(p).getPropertyValue("--base-rot") || "0deg";
+          p.style.transform = "translate(" + (x*depth) + "px," + (y*depth) + "px)";
+        });
+        ticking = false;
+      });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
